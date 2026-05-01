@@ -136,9 +136,9 @@ export default function Main() {
         <Logout />
       </header>
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative">
 
-        {/* 📌 Sidebar */}
+        {/* 📌 Sidebar (Desktop) */}
         {isProfileComplete && (
           <aside className="w-64 bg-white border-r p-4 hidden md:block">
             <h3 className="text-sm font-semibold text-gray-400 mb-4">
@@ -163,17 +163,47 @@ export default function Main() {
         )}
 
         {/* 📄 Main Content */}
-        <main className="flex-1 p-6 overflow-y-auto">
+        <main className="flex-1 p-4 md:p-6 overflow-y-auto pb-20 md:pb-6">
           {isProfileComplete === null ? (
-            <div className="text-center text-gray-500">
+            <div className="text-center text-gray-500 py-10">
               Loading profile...
             </div>
           ) : (
-            <div className="bg-white rounded-2xl shadow-sm p-6 min-h-full">
+            <div className="bg-white rounded-2xl shadow-sm p-4 md:p-6 min-h-full">
               {renderContent()}
             </div>
           )}
         </main>
+
+        {/* 📱 Bottom Navigation (Mobile) */}
+        {isProfileComplete && (
+          <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-2 md:hidden z-50">
+            <button 
+              onClick={() => setActiveView('feed')} 
+              className={`flex flex-col items-center p-2 ${activeView === 'feed' ? 'text-indigo-600' : 'text-gray-500'}`}
+            >
+              <span className="text-xs">Feed</span>
+            </button>
+            <button 
+              onClick={() => setActiveView('profile')} 
+              className={`flex flex-col items-center p-2 ${activeView === 'profile' ? 'text-indigo-600' : 'text-gray-500'}`}
+            >
+              <span className="text-xs">Profile</span>
+            </button>
+            <button 
+              onClick={() => setActiveView('friends')} 
+              className={`flex flex-col items-center p-2 ${activeView === 'friends' ? 'text-indigo-600' : 'text-gray-500'}`}
+            >
+              <span className="text-xs">Friends</span>
+            </button>
+            <button 
+              onClick={() => setActiveView('messages')} 
+              className={`flex flex-col items-center p-2 ${activeView === 'messages' ? 'text-indigo-600' : 'text-gray-500'}`}
+            >
+              <span className="text-xs">Requests</span>
+            </button>
+          </nav>
+        )}
 
       </div>
     </div>

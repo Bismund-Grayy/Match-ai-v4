@@ -32,69 +32,69 @@ const Profile = () => {
   if (!profile) return <p>Profile not found.</p>;
 
   return (
-    <div style={{ maxWidth: "800px", margin: "0 auto", padding: "1rem" }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-        <h2 style={{ color: "#4f46e5", margin: 0 }}>Your Profile</h2>
+    <div className="max-w-4xl mx-auto p-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+        <h2 className="text-2xl font-bold text-indigo-600 m-0">Your Profile</h2>
         <button 
-          style={{ padding: '0.6rem 1.2rem', background: '#4f46e5', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: '600', transition: 'all 0.2s' }}
+          className="px-5 py-2.5 bg-indigo-600 text-white border-none rounded-xl cursor-pointer font-semibold transition-all hover:bg-indigo-700 w-full sm:w-auto"
           onClick={() => alert("Edit profile functionality coming soon!")}
         >
           Edit Profile
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Identity Card */}
-        <div style={{ backgroundColor: '#ffffff', padding: '1.5rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-          <h3 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.5rem' }}>Identity</h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <p style={{ margin: 0 }}><strong>Username:</strong> <span style={{ color: '#475569' }}>{profile.username}</span></p>
-            <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8' }}><strong>ID:</strong> {profile.id}</p>
+        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+          <h3 className="text-lg font-semibold text-slate-700 mb-4 border-b border-gray-100 pb-2">Identity</h3>
+          <div className="flex flex-col gap-3">
+            <p className="m-0"><strong>Username:</strong> <span className="text-slate-600">{profile.username}</span></p>
+            <p className="m-0 text-xs text-slate-400"><strong>ID:</strong> {profile.id}</p>
             {profile.show_gender && (
-              <p style={{ margin: 0 }}><strong>Gender:</strong> <span style={{ color: '#475569' }}>{profile.gender}</span></p>
+              <p className="m-0"><strong>Gender:</strong> <span className="text-slate-600">{profile.gender}</span></p>
             )}
             {profile.nationality && (
-              <p style={{ margin: 0 }}><strong>Nationality:</strong> <span style={{ color: '#475569' }}>{profile.nationality}</span></p>
+              <p className="m-0"><strong>Nationality:</strong> <span className="text-slate-600">{profile.nationality}</span></p>
             )}
             {profile.religion && (
-              <p style={{ margin: 0 }}><strong>Religion:</strong> <span style={{ color: '#475569' }}>{profile.religion}</span></p>
+              <p className="m-0"><strong>Religion:</strong> <span className="text-slate-600">{profile.religion}</span></p>
             )}
           </div>
         </div>
 
         {/* Life & Zodiac Card */}
-        <div style={{ backgroundColor: '#ffffff', padding: '1.5rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
-          <h3 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.5rem' }}>Life Details</h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+          <h3 className="text-lg font-semibold text-slate-700 mb-4 border-b border-gray-100 pb-2">Life Details</h3>
+          <div className="flex flex-col gap-3">
             {profile.show_birthday && (
-              <p style={{ margin: 0 }}><strong>Birthday:</strong> <span style={{ color: '#475569' }}>{profile.birthday}</span></p>
+              <p className="m-0"><strong>Birthday:</strong> <span className="text-slate-600">{profile.birthday}</span></p>
             )}
             {profile.show_zodiac && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <p style={{ margin: 0 }}><strong>Zodiac:</strong> <span style={{ color: '#4f46e5', fontWeight: '600' }}>{profile.zodiac}</span></p>
+              <div className="flex items-center gap-2">
+                <p className="m-0"><strong>Zodiac:</strong> <span className="text-indigo-600 font-semibold">{profile.zodiac}</span></p>
               </div>
             )}
-            <p style={{ margin: 0 }}><strong>Location:</strong> <span style={{ color: '#475569' }}>{profile.location_preference === 'none' ? 'Hidden' : `Showing ${profile.location_preference}`}</span></p>
-            <p style={{ margin: 0 }}><strong>Last Active:</strong> <span style={{ color: '#475569' }}>{new Date(profile.last_seen_at).toLocaleString()}</span></p>
+            <p className="m-0"><strong>Location:</strong> <span className="text-slate-600">{profile.location_preference === 'none' ? 'Hidden' : `Showing ${profile.location_preference}`}</span></p>
+            <p className="m-0"><strong>Last Active:</strong> <span className="text-slate-600 text-sm">{new Date(profile.last_seen_at).toLocaleString()}</span></p>
           </div>
         </div>
 
         {/* Interests Card */}
-        <div style={{ backgroundColor: '#ffffff', padding: '1.5rem', borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', gridColumn: '1 / -1' }}>
-          <h3 style={{ fontSize: '1.1rem', color: '#334155', marginBottom: '1rem', borderBottom: '1px solid #f1f5f9', paddingBottom: '0.5rem' }}>Interests & Passion</h3>
+        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm md:col-span-2">
+          <h3 className="text-lg font-semibold text-slate-700 mb-4 border-b border-gray-100 pb-2">Interests & Passion</h3>
           {profile.interests && profile.interests.length > 0 ? (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+            <div className="flex flex-wrap gap-4">
               {profile.interests.map((interest: any, index: number) => (
-                <div key={index} style={{ backgroundColor: '#eef2ff', padding: '0.75rem 1.25rem', borderRadius: '12px', border: '1px solid #c7d2fe' }}>
-                  <span style={{ fontWeight: '600', color: '#4f46e5' }}>{interest.name}</span>
-                  <div style={{ fontSize: '0.75rem', color: '#6366f1', marginTop: '0.25rem' }}>
+                <div key={index} className="bg-indigo-50 px-4 py-3 rounded-xl border border-indigo-100 flex-1 min-w-[140px]">
+                  <span className="font-semibold text-indigo-600 block">{interest.name}</span>
+                  <div className="text-xs text-indigo-400 mt-1">
                     Level: {'★'.repeat(interest.level)}{'☆'.repeat(5-interest.level)}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <p style={{ color: '#94a3b8', fontStyle: 'italic' }}>No interests added yet.</p>
+            <p className="text-slate-400 italic">No interests added yet.</p>
           )}
         </div>
       </div>

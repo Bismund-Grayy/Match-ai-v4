@@ -99,47 +99,60 @@ const ChatInterface = ({ friend, onBack }: { friend: any, onBack: () => void }) 
 
   if (!friend) {
     return (
-      <div style={{ padding: '2rem', textAlign: 'center' }}>
-        <p>No friend selected for chat.</p>
-        <button onClick={onBack}>Back to Friends</button>
+      <div className="p-8 text-center">
+        <p className="text-slate-500 mb-4">No friend selected for chat.</p>
+        <button 
+          onClick={onBack}
+          className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+        >
+          Back to Friends
+        </button>
       </div>
     );
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', maxWidth: '600px', margin: '0 auto' }}>
-      <header style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.5rem', borderBottom: '1px solid #eee' }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem' }}>←</button>
-        <h3>Chat with {friend.username}</h3>
+    <div className="flex flex-col h-full max-w-3xl mx-auto">
+      {/* Header */}
+      <header className="flex items-center gap-4 p-4 border-b border-gray-100 bg-white sticky top-0 z-10">
+        <button 
+          onClick={onBack} 
+          className="p-2 hover:bg-gray-100 rounded-full transition text-slate-600"
+          title="Back to Friends"
+        >
+          ←
+        </button>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+            {friend.username[0].toUpperCase()}
+          </div>
+          <h3 className="font-semibold text-slate-800">Chat with {friend.username}</h3>
+        </div>
       </header>
       
-      <div style={{ flex: 1, overflowY: 'auto', padding: '1rem', border: '1px solid #ddd', borderRadius: '8px', margin: '1rem 0', backgroundColor: '#f9f9f9', minHeight: '300px' }}>
+      {/* Messages Container */}
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
         {messages.length === 0 ? (
-          <p style={{ textAlign: 'center', color: '#888' }}>No messages yet. Say hi to {friend.username}!</p>
+          <div className="flex flex-col items-center justify-center h-full text-slate-400 space-y-2">
+            <p>No messages yet.</p>
+            <p className="text-sm">Say hi to {friend.username}! 👋</p>
+          </div>
         ) : (
           messages.map((msg, index) => {
             const isMe = msg.sender_id === user?.id;
             return (
               <div 
                 key={msg.id || index} 
-                style={{ 
-                  display: 'flex', 
-                  flexDirection: 'column',
-                  alignItems: isMe ? 'flex-end' : 'flex-start',
-                  marginBottom: '1rem' 
-                }}
+                className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}
               >
-                <div style={{ 
-                  background: isMe ? '#007bff' : '#e9ecef', 
-                  color: isMe ? 'white' : 'black', 
-                  padding: '0.5rem 1rem', 
-                  borderRadius: '12px',
-                  maxWidth: '80%',
-                  wordBreak: 'break-word'
-                }}>
+                <div className={`max-w-[85%] sm:max-w-[70%] p-3 rounded-2xl shadow-sm break-words ${
+                  isMe 
+                    ? 'bg-indigo-600 text-white rounded-tr-none' 
+                    : 'bg-white text-slate-800 rounded-tl-none border border-gray-100'
+                }`}>
                   {msg.content}
                 </div>
-                <span style={{ fontSize: '0.7rem', color: '#888', marginTop: '0.2rem' }}>
+                <span className="text-[10px] text-slate-400 mt-1 px-1">
                   {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
@@ -149,24 +162,23 @@ const ChatInterface = ({ friend, onBack }: { friend: any, onBack: () => void }) 
         <div ref={messagesEndRef} />
       </div>
 
-      <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
+      {/* Input Area */}
+      <form onSubmit={handleSendMessage} className="p-4 bg-white border-t border-gray-100 flex gap-2">
         <input
           type="text"
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
           placeholder="Type a message..."
-          style={{ flex: 1, padding: '0.7rem', borderRadius: '4px', border: '1px solid #ccc' }}
+          className="flex-1 p-3 bg-slate-100 rounded-xl border-none focus:ring-2 focus:ring-indigo-500 outline-none transition text-sm"
         />
         <button 
           type="submit" 
-          style={{ 
-            padding: '0.7rem 1.5rem', 
-            background: '#007bff', 
-            color: 'white', 
-            border: 'none', 
-            borderRadius: '4px', 
-            cursor: 'pointer' 
-          }}
+          disabled={!newMessage.trim()}
+          className={`px-6 py-2 rounded-xl font-semibold transition-all ${
+            newMessage.trim() 
+              ? 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-md' 
+              : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+          }`}
         >
           Send
         </button>

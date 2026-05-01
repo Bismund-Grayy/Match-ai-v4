@@ -126,71 +126,71 @@ const ProfileSetup = ({ onComplete }: { onComplete: () => void }) => {
   };
 
   return (
-    <div style={{ maxWidth: "600px", margin: "2rem auto", padding: "2rem", border: "1px solid #e2e8f0", borderRadius: "16px", backgroundColor: "#ffffff", boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)" }}>
-      <h2 style={{ color: "#4f46e5", marginBottom: "0.5rem" }}>Complete Your Profile</h2>
-      <p style={{ fontSize: "0.85rem", color: "#64748b", marginBottom: "1.5rem" }}>Unique ID: {userId}</p>
+    <div className="max-w-2xl mx-auto my-8 p-6 md:p-8 border border-slate-200 rounded-2xl bg-white shadow-lg">
+      <h2 className="text-2xl font-bold text-indigo-600 mb-2">Complete Your Profile</h2>
+      <p className="text-sm text-slate-500 mb-6">Unique ID: {userId}</p>
 
       {error && (
-        <div style={{ padding: "1rem", backgroundColor: "#fee2e2", color: "#b91c1c", borderRadius: "8px", marginBottom: "1.5rem", fontSize: "0.9rem" }}>
+        <div className="p-4 bg-red-50 text-red-700 rounded-lg mb-6 text-sm">
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: "1.5rem" }}>
-          <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600", color: "#334155" }}>Gender:</label>
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div>
+          <label className="block mb-2 font-semibold text-slate-700">Gender:</label>
           <select 
             value={formData.gender} 
             onChange={(e) => setFormData(prev => ({ ...prev, gender: e.target.value }))} 
             required 
-            style={{ display: 'block', width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', marginBottom: '0.5rem' }}
+            className="block w-full p-3 rounded-xl border border-slate-300 mb-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
           >
             <option value="">Select Gender</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
             <option value="Other">Other</option>
           </select>
-          <label style={{ fontSize: "0.9rem", color: "#64748b", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <input type="checkbox" checked={formData.show_gender} onChange={(e) => setFormData(prev => ({ ...prev, show_gender: e.target.checked }))} /> 
+          <label className="text-sm text-slate-500 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={formData.show_gender} onChange={(e) => setFormData(prev => ({ ...prev, show_gender: e.target.checked }))} className="w-4 h-4 rounded text-indigo-600" /> 
             Show gender on profile
           </label>
         </div>
 
-        <div style={{ marginBottom: "1.5rem" }}>
-          <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600", color: "#334155" }}>Birthday:</label>
+        <div>
+          <label className="block mb-2 font-semibold text-slate-700">Birthday:</label>
           <input 
             type="date" 
             value={formData.birthday} 
             onChange={(e) => setFormData(prev => ({ ...prev, birthday: e.target.value }))} 
             required 
-            style={{ display: 'block', width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1', marginBottom: '0.5rem' }} 
+            className="block w-full p-3 rounded-xl border border-slate-300 mb-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" 
           />
-          <label style={{ fontSize: "0.9rem", color: "#64748b", display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <input type="checkbox" checked={formData.show_birthday} onChange={(e) => setFormData(prev => ({ ...prev, show_birthday: e.target.checked }))} /> 
+          <label className="text-sm text-slate-500 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={formData.show_birthday} onChange={(e) => setFormData(prev => ({ ...prev, show_birthday: e.target.checked }))} className="w-4 h-4 rounded text-indigo-600" /> 
             Show birthday on profile
           </label>
         </div>
 
         {formData.birthday && (
-          <div style={{ marginBottom: "1.5rem", padding: "1rem", background: "#f8fafc", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
-            <p style={{ margin: 0, color: "#334155" }}><strong>Auto Zodiac:</strong> {formData.zodiac}</p>
-            <label style={{ fontSize: "0.9rem", color: "#64748b", display: "flex", alignItems: "center", gap: "0.5rem", marginTop: "0.5rem" }}>
-              <input type="checkbox" checked={formData.show_zodiac} onChange={(e) => setFormData(prev => ({ ...prev, show_zodiac: e.target.checked }))} /> 
+          <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <p className="text-slate-700 m-0"><strong>Auto Zodiac:</strong> {formData.zodiac}</p>
+            <label className="text-sm text-slate-500 flex items-center gap-2 mt-2 cursor-pointer">
+              <input type="checkbox" checked={formData.show_zodiac} onChange={(e) => setFormData(prev => ({ ...prev, show_zodiac: e.target.checked }))} className="w-4 h-4 rounded text-indigo-600" /> 
               Show zodiac on profile
             </label>
           </div>
         )}
 
-        <div style={{ marginBottom: "1.5rem" }}>
-          <h3 style={{ fontSize: "1.1rem", color: "#334155", marginBottom: "1rem", borderBottom: "1px solid #e2e8f0", paddingBottom: "0.5rem" }}>Interests</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', backgroundColor: "#f8fafc", padding: "1rem", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
+        <div>
+          <h3 className="text-lg font-semibold text-slate-700 mb-3 border-b border-slate-100 pb-2">Interests</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
             {INTEREST_OPTIONS.map((interest) => (
-              <label key={interest} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: "0.9rem", color: "#475569", cursor: "pointer" }}>
+              <label key={interest} className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer hover:text-indigo-600 transition">
                 <input
                   type="checkbox"
                   checked={formData.interests[interest] || false}
                   onChange={() => handleInterestChange(interest)}
-                  style={{ width: "16px", height: "16px", cursor: "pointer" }}
+                  className="w-4 h-4 rounded text-indigo-600 cursor-pointer"
                 />
                 {interest}
               </label>
@@ -198,61 +198,52 @@ const ProfileSetup = ({ onComplete }: { onComplete: () => void }) => {
           </div>
         </div>
 
-        <div style={{ marginBottom: "1.5rem" }}>
-          <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600", color: "#334155" }}>Location Preference:</label>
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.9rem", color: "#64748b", cursor: "pointer" }}>
-              <input type="radio" value="city" checked={formData.location_preference === 'city'} onChange={(e) => setFormData(prev => ({ ...prev, location_preference: e.target.value }))} /> 
+        <div>
+          <label className="block mb-2 font-semibold text-slate-700">Location Preference:</label>
+          <div className="flex flex-wrap gap-4">
+            <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+              <input type="radio" value="city" checked={formData.location_preference === 'city'} onChange={(e) => setFormData(prev => ({ ...prev, location_preference: e.target.value }))} className="w-4 h-4 text-indigo-600" /> 
               Show City
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.9rem", color: "#64748b", cursor: "pointer" }}>
-              <input type="radio" value="area" checked={formData.location_preference === 'area'} onChange={(e) => setFormData(prev => ({ ...prev, location_preference: e.target.value }))} /> 
+            <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+              <input type="radio" value="area" checked={formData.location_preference === 'area'} onChange={(e) => setFormData(prev => ({ ...prev, location_preference: e.target.value }))} className="w-4 h-4 text-indigo-600" /> 
               Show Area
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.9rem", color: "#64748b", cursor: "pointer" }}>
-              <input type="radio" value="none" checked={formData.location_preference === 'none'} onChange={(e) => setFormData(prev => ({ ...prev, location_preference: e.target.value }))} /> 
+            <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+              <input type="radio" value="none" checked={formData.location_preference === 'none'} onChange={(e) => setFormData(prev => ({ ...prev, location_preference: e.target.value }))} className="w-4 h-4 text-indigo-600" /> 
               Don't Show
             </label>
           </div>
         </div>
 
-        <div style={{ marginBottom: "1.5rem" }}>
-          <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600", color: "#334155" }}>Nationality:</label>
+        <div>
+          <label className="block mb-2 font-semibold text-slate-700">Nationality:</label>
           <input 
             type="text" 
             value={formData.nationality} 
             onChange={(e) => setFormData(prev => ({ ...prev, nationality: e.target.value }))} 
             placeholder="e.g. Filipino"
-            style={{ display: 'block', width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }} 
+            className="block w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" 
           />
         </div>
 
-        <div style={{ marginBottom: "2rem" }}>
-          <label style={{ display: "block", marginBottom: "0.5rem", fontWeight: "600", color: "#334155" }}>Religion:</label>
+        <div>
+          <label className="block mb-2 font-semibold text-slate-700">Religion:</label>
           <input 
             type="text" 
             value={formData.religion} 
             onChange={(e) => setFormData(prev => ({ ...prev, religion: e.target.value }))} 
             placeholder="e.g. Christian"
-            style={{ display: 'block', width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }} 
+            className="block w-full p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" 
           />
         </div>
 
         <button 
           type="submit" 
           disabled={loading} 
-          style={{ 
-            width: '100%', 
-            padding: '1rem', 
-            background: loading ? '#94a3b8' : '#4f46e5', 
-            color: 'white', 
-            border: 'none', 
-            borderRadius: '12px', 
-            cursor: loading ? 'not-allowed' : 'pointer',
-            fontSize: '1rem',
-            fontWeight: '600',
-            transition: 'background 0.2s'
-          }}
+          className={`w-full p-4 rounded-xl font-bold text-white transition-all shadow-md hover:shadow-lg ${
+            loading ? "bg-slate-400 cursor-not-allowed" : "bg-indigo-600 hover:bg-indigo-700"
+          }`}
         >
           {loading ? "Saving your profile..." : "Complete Setup"}
         </button>
