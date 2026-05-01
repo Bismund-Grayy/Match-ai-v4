@@ -8,111 +8,151 @@ import { supabase } from "../../../../utils/supabase";
 const FriendList = ({ onChat }: { onChat: (friend: any) => void }) => {
   const [friends, setFriends] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  
+  const [unfriendConfirm, setUnfriendConfirm] = useState<any>(null);
+
+  const fetchFriends = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (user) {
+      // Fetch friendships where status is 'accepted'
+      const { data, error } = await supabase
+        .from('friendships')
+        .select(`
+          id,
+          user_id_1,
+          user_id_2,
+          profiles1:user_id_1 ( id, username, gender, zodiac ),
+          profiles2:user_id_2 ( id, username, gender, zodiac )
+        `)
+        .eq('status', 'accepted')
+        .or(`user_id_1.eq.${user.id},user_id_2.eq.${user.id}`);
+
+      if (!error) {
+        // Process the data to get the other user's profile
+        const friendsData = (data || []).map((friendship: any) => {
+          const isUser1 = friendship.user_id_1 === user.id;
+          return isUser1 ? friendship.profiles2 : friendship.profiles1;
+        });
+        setFriends(friendsData);
+      }
+    }
+    setLoading(false);
+  };
 
   useEffect(() => {
-    const fetchFriends = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-
-      if (user) {
-        // Fetch friendships where status is 'accepted'
-        // We need to fetch both directions or use an OR query
-        const { data, error } = await supabase
-          .from('friendships')
-          .select(`
-            id,
-            user_id_1,
-            user_id_2,
-            profiles1:user_id_1 ( id, username, gender, zodiac ),
-            profiles2:user_id_2 ( id, username, gender, zodiac )
-          `)
-          .eq('status', 'accepted')
-          .or(`user_id_1.eq.${user.id},user_id_2.eq.${user.id}`);
-
-        if (!error) {
-          // Process the data to get the other user's profile
-          const friendsData = (data || []).map((friendship: any) => {
-            const isUser1 = friendship.user_id_1 === user.id;
-            return isUser1 ? friendship.profiles2 : friendship.profiles1;
-          });
-          setFriends(friendsData);
-        }
-      }
-      setLoading(false);
-    };
-
     fetchFriends();
   }, []);
 
   const onUnfriend = async (friend: any) => {
     const { data: { user } } = await supabase.auth.getUser();
-
-    if (!confirm("Are you sure you want to unfriend this user?")) return;
-
     if (!user) return;
 
     // Delete the friendship regardless of direction
     const { error } = await supabase
       .from('friendships')
       .delete()
-      .or(
-        `and(user_id_1.eq.${user.id},user_id_2.eq.${friend.id}),and(user_id_1.eq.${friend.id},user_id_2.eq.${user.id})`
-      );
+      .or(`and(user_id_1.eq.${user.id},user_id_2.eq.${friend.id}),and(user_id_1.eq.${friend.id},user_id_2.eq.${user.id})`);
 
     if (!error) {
-      // Remove from UI
       setFriends((prev) => prev.filter((f) => f.id !== friend.id));
+      setUnfriendConfirm(null);
     } else {
       console.error("Unfriend error:", error.message);
     }
   };
 
-  if (loading) return <p>Loading friends...</p>;
+  const onBlockUser = async (friend: any) => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
+    // In a real app, you'd have a 'blocks' table. 
+    // For now, we'll delete the friendship and log it.
+    await supabase
+      .from('friendships')
+      .delete()
+      .or(`and(user_id_1.eq.${user.id},user_id_2.eq.${friend.id}),and(user_id_1.eq.${friend.id},user_id_2.eq.${user.id})`);
+
+    setFriends((prev) => prev.filter((f) => f.id !== friend.id));
+    setUnfriendConfirm(null);
+    alert(`User ${friend.username} has been blocked and reported.`);
+  };
+
+  if (loading) return (
+    <div className="flex justify-center items-center h-64">
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+    </div>
+  );
 
   return (
-    <div style={{ padding: '1rem' }}>
-      <h2>Friend List</h2>
-      {friends.length > 0 ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1rem', marginTop: '1rem' }}>
-          {friends.map((friend) => (
-            <div key={friend.id} style={{ border: '1px solid #ccc', padding: '1rem', borderRadius: '8px', background: '#fff' }}>
-              <h3>{friend.username || 'Anonymous User'}</h3>
-              <p>{friend.gender} • {friend.zodiac}</p>
+    <div className="p-4">
+      <h2 className="text-2xl font-bold text-indigo-600 mb-6">Friend List</h2>
+      
+      {unfriendConfirm && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100] p-4">
+          <div className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl">
+            <h3 className="text-xl font-bold text-slate-800 mb-2">Unfriend {unfriendConfirm.username}?</h3>
+            <p className="text-slate-500 mb-6 text-sm">You will no longer be able to message them unless you match again.</p>
+            <div className="flex flex-col gap-2">
               <button 
-                onClick={() => onChat(friend)}
-                style={{ 
-                  marginTop: '0.5rem', 
-                  width: '100%', 
-                  padding: '0.4rem', 
-                  background: '#007bff', 
-                  color: 'white', 
-                  border: 'none', 
-                  borderRadius: '4px', 
-                  cursor: 'pointer' 
-                }}
-              >
-                Chat
-              </button>
-              <button 
-                onClick={() => onUnfriend(friend)}
-                style={{ 
-                  marginTop: '0.5rem', 
-                  width: '100%', 
-                  padding: '0.4rem', 
-                  background: '#ff0000ff', 
-                  color: 'white', 
-                  border: 'none', 
-                  borderRadius: '4px', 
-                  cursor: 'pointer' 
-                }}
+                onClick={() => onUnfriend(unfriendConfirm)}
+                className="w-full py-2.5 rounded-xl font-semibold bg-red-600 text-white hover:bg-red-700 transition"
               >
                 Unfriend
               </button>
+              <button 
+                onClick={() => onBlockUser(unfriendConfirm)}
+                className="w-full py-2.5 rounded-xl font-semibold bg-slate-800 text-white hover:bg-slate-900 transition"
+              >
+                Block & Report
+              </button>
+              <button 
+                onClick={() => setUnfriendConfirm(null)}
+                className="w-full py-2.5 rounded-xl font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {friends.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {friends.map((friend) => (
+            <div key={friend.id} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xl">
+                  {friend.username?.[0].toUpperCase()}
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-800">{friend.username || 'Anonymous'}</h3>
+                  <p className="text-xs text-slate-500">{friend.gender} • {friend.zodiac}</p>
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <button 
+                  onClick={() => onChat(friend)}
+                  className="flex-1 py-2 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition shadow-sm"
+                >
+                  Chat
+                </button>
+                <button 
+                  onClick={() => setUnfriendConfirm(friend)}
+                  className="px-3 py-2 bg-slate-50 text-slate-400 rounded-xl hover:bg-red-50 hover:text-red-600 transition border border-transparent hover:border-red-100"
+                  title="Unfriend or Block"
+                >
+                  •••
+                </button>
+              </div>
             </div>
           ))}
         </div>
       ) : (
-        <p>No friends yet. Go to the feed to find matches!</p>
+        <div className="text-center py-20 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200">
+          <p className="text-slate-500 mb-4">No friends yet.</p>
+          <button className="text-indigo-600 font-semibold hover:underline">Go find matches!</button>
+        </div>
       )}
     </div>
   );

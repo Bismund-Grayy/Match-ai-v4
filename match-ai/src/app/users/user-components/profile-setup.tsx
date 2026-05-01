@@ -41,31 +41,33 @@ const NATIONALITY_OPTIONS = [
   "American", "British", "Canadian", "Chinese", "French", "German", "Indian", "Japanese", "Other"
 ];
 
-const ProfileSetup = ({ onComplete }: { onComplete: () => void }) => {
+const ProfileSetup = ({ onComplete, initialData }: { onComplete: () => void, initialData?: any }) => {
   const [loading, setLoading] = useState(false);
   const [userId, setUserId] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [username, setUsername] = useState<string>("");
   const [formData, setFormData] = useState({
-    gender: "",
-    show_gender: true,
-    birthday: "",
-    show_birthday: true,
-    zodiac: "",
-    show_zodiac: true,
-    location_preference: "none",
-    nationality: "",
-    religion: "",
-    interests: {} as Record<string, boolean>,
+    gender: initialData?.gender || "",
+    show_gender: initialData?.show_gender ?? true,
+    birthday: initialData?.birthday || "",
+    show_birthday: initialData?.show_birthday ?? true,
+    zodiac: initialData?.zodiac || "",
+    show_zodiac: initialData?.show_zodiac ?? true,
+    location_preference: initialData?.location_preference || "none",
+    nationality: initialData?.nationality || "",
+    religion: initialData?.religion || "",
+    interests: initialData?.interests || {} as Record<string, boolean>,
   });
 
   useEffect(() => {
-    // Initialize interests as false
-    const initialInterests: Record<string, boolean> = {};
-    INTEREST_OPTIONS.forEach(interest => {
-      initialInterests[interest] = false;
-    });
-    setFormData(prev => ({ ...prev, interests: initialInterests }));
+    // Initialize interests as false only if no initialData
+    if (!initialData) {
+      const initialInterests: Record<string, boolean> = {};
+      INTEREST_OPTIONS.forEach(interest => {
+        initialInterests[interest] = false;
+      });
+      setFormData(prev => ({ ...prev, interests: initialInterests }));
+    }
 
     const fetchUser = async () => {
       const { data: { user } } = await supabase.auth.getUser();
@@ -75,7 +77,7 @@ const ProfileSetup = ({ onComplete }: { onComplete: () => void }) => {
       }
     };
     fetchUser();
-  }, []);
+  }, [initialData]);
 
   useEffect(() => {
     if (formData.birthday) {
