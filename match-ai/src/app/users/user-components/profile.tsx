@@ -47,14 +47,16 @@ const Profile = () => {
       
       // 2. Delete the profile itself
       const { error: profileError } = await supabase.from('profiles').delete().eq('id', user.id);
-      
       if (profileError) throw profileError;
 
-      // 3. Sign out (This effectively "deletes" their session)
-      // Note: In a production app with Admin API access, we would also delete the user from auth.users.
+      // 3. Call the special RPC function to delete the AUTH user
+      const { error: authError } = await supabase.rpc('delete_user_account');
+      if (authError) throw authError;
+
+      // 4. Sign out and redirect
       await supabase.auth.signOut();
       
-      alert("Your account and all associated data have been permanently deleted.");
+      alert("Your account and all associated data have been permanently removed from our system.");
       window.location.href = "/";
     } catch (error: any) {
       console.error("Error during account deletion:", error.message);
