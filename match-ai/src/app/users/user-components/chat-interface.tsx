@@ -199,12 +199,7 @@ const ChatInterface = ({ friend, onBack }: { friend: any, onBack: () => void }) 
               placeholder={`Message ${friend.username}...`}
               className="w-full pl-6 pr-14 py-4 bg-slate-50 rounded-2xl border-2 border-transparent focus:border-indigo-100 focus:bg-white focus:ring-4 focus:ring-indigo-50/50 outline-none transition-all text-[15px] font-medium placeholder:text-slate-400"
             />
-            <button 
-              type="button"
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-300 hover:text-indigo-600 transition-all active:scale-90"
-            >
-              MSG
-            </button>
+            
           </div>
           <button 
             type="submit" 
