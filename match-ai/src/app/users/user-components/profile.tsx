@@ -193,6 +193,7 @@ const Profile = () => {
           <span>{profile.nationality || "No Nationality"} • {profile.religion || "No Religion"}</span>
           <span>Last Active: {new Date(profile.last_seen_at).toLocaleDateString()}</span>
         </div>
+      </div>
     </div>
   );
 };

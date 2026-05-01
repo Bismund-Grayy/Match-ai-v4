@@ -19,28 +19,8 @@ export default function Main() {
   const [selectedChatFriend, setSelectedChatFriend] = useState<any>(null);
 
   useEffect(() => {
-    const channel = supabase.channel('online-users');
-
-    channel
-      .on('presence', { event: 'sync' }, () => {
-        console.log('Online users synced:', channel.presenceState());
-      })
-      .subscribe(async (status: string) => {
-        if (status === 'SUBSCRIBED') {
-          const { data: { user: currentUser } } = await supabase.auth.getUser();
-          if (currentUser) {
-            await channel.track({
-              online_at: new Date().toISOString(),
-              user_id: currentUser.id,
-            });
-
-            await supabase
-              .from('profiles')
-              .update({ last_seen_at: new Date().toISOString() })
-              .eq('id', currentUser.id);
-          }
-        }
-      });
+    // We'll define the channel variable but initialize it inside status check to ensure proper cleanup
+    let channel: any;
 
     const getUser = async () => {
       try {
@@ -48,7 +28,28 @@ export default function Main() {
         setUser(currentUser);
 
         if (currentUser) {
-          // Check if user has completed their profile setup
+          // 1. Initialize Presence Channel
+          channel = supabase.channel('online-users');
+
+          channel
+            .on('presence', { event: 'sync' }, () => {
+              console.log('Online users synced:', channel.presenceState());
+            })
+            .subscribe(async (status: string) => {
+              if (status === 'SUBSCRIBED') {
+                await channel.track({
+                  online_at: new Date().toISOString(),
+                  user_id: currentUser.id,
+                });
+
+                await supabase
+                  .from('profiles')
+                  .update({ last_seen_at: new Date().toISOString() })
+                  .eq('id', currentUser.id);
+              }
+            });
+
+          // 2. Check if user has completed their profile setup
           const { data: profile, error: profileError } = await supabase
             .from('profiles')
             .select('is_profile_complete')
@@ -66,15 +67,16 @@ export default function Main() {
         }
       } catch (error: any) {
         console.error("Error fetching user or profile:", error.message);
-        // Fallback or error handling
-        setIsProfileComplete(true); // Allow entry but might have missing data
+        setIsProfileComplete(true); 
       }
     };
 
     getUser();
 
     return () => {
-      supabase.removeChannel(channel);
+      if (channel) {
+        supabase.removeChannel(channel);
+      }
     };
   }, []);
 

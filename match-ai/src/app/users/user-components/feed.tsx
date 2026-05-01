@@ -45,20 +45,29 @@ const Feed = () => {
   const handleAddFriend = async (profileId: string) => {
     if (!currentUser) return;
 
-    const { error } = await supabase
-      .from("friendships")
-      .insert([
-        {
-          user_id_1: currentUser.id,
-          user_id_2: profileId,
-          status: "pending",
-        },
-      ]);
+    try {
+      const { error } = await supabase
+        .from("friendships")
+        .insert([
+          {
+            user_id_1: currentUser.id,
+            user_id_2: profileId,
+            status: "pending",
+          },
+        ]);
 
-    if (!error) {
+      if (error) throw error;
+
       await logActivity(currentUser.id, "friend_request_sent", {
         target_id: profileId,
       });
+
+      // Provide visual feedback (e.g., removing the profile from the list)
+      setProfiles(prev => prev.filter(p => p.id !== profileId));
+      alert("Match request sent!");
+    } catch (err: any) {
+      console.error("Error sending match request:", err.message);
+      alert("Failed to send request: " + err.message);
     }
   };
 
