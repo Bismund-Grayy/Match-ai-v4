@@ -125,9 +125,9 @@ const FriendList = ({ onChat }: { onChat: (friend: any) => void }) => {
       )}
 
       {friends.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-col gap-4 max-w-xl mx-auto">
           {friends.map((friend) => (
-            <div key={friend.id} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all">
+            <div key={friend.id} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all w-full">
               {/* Top Row: Icon and Username */}
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">

@@ -146,7 +146,9 @@ const ChatInterface = ({ friend, onBack }: { friend: any, onBack: () => void }) 
       <div className="flex-1 overflow-y-auto px-8 py-10 space-y-8 bg-slate-50/30">
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center space-y-4">
-            <div className="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center text-3xl animate-bounce">👋</div>
+            <div className="w-20 h-20 bg-indigo-50 rounded-full flex items-center justify-center text-indigo-600 font-black text-2xl animate-bounce">
+              HI
+            </div>
             <div>
               <p className="text-slate-900 font-black text-xl">Start the conversation!</p>
               <p className="text-slate-400 font-medium text-sm mt-1">Break the ice with {friend.username}</p>
@@ -199,9 +201,9 @@ const ChatInterface = ({ friend, onBack }: { friend: any, onBack: () => void }) 
             />
             <button 
               type="button"
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-2xl grayscale hover:grayscale-0 transition-all active:scale-90"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-300 hover:text-indigo-600 transition-all active:scale-90"
             >
-              😊
+              MSG
             </button>
           </div>
           <button 

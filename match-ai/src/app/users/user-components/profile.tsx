@@ -109,7 +109,7 @@ const Profile = () => {
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[100] p-4 backdrop-blur-sm">
           <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl border border-red-50">
             <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6 mx-auto">
-              <span className="text-3xl">⚠️</span>
+              <span className="text-xl font-bold text-red-600">!!!</span>
             </div>
             <h3 className="text-2xl font-bold text-slate-900 mb-2 text-center">Delete Account?</h3>
             <p className="text-slate-500 mb-8 text-center text-sm leading-relaxed">
