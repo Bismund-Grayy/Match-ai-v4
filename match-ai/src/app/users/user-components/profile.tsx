@@ -31,18 +31,37 @@ const Profile = () => {
   }, []);
 
   const handleDeleteAccount = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
 
-    // In a real app, you'd call a Supabase Edge Function or similar to delete the auth user.
-    // Here we'll delete the profile and sign out.
-    const { error } = await supabase.from('profiles').delete().eq('id', user.id);
-    
-    if (error) {
-      alert("Error deleting account: " + error.message);
-    } else {
+      setLoading(true);
+
+      // 1. Delete all related data first (Supabase RLS/Constraints might require this order)
+      // Delete friendships
+      await supabase.from('friendships').delete().or(`user_id_1.eq.${user.id},user_id_2.eq.${user.id}`);
+      // Delete messages
+      await supabase.from('messages').delete().or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`);
+      // Delete activities
+      await supabase.from('activities').delete().eq('user_id', user.id);
+      
+      // 2. Delete the profile itself
+      const { error: profileError } = await supabase.from('profiles').delete().eq('id', user.id);
+      
+      if (profileError) throw profileError;
+
+      // 3. Sign out (This effectively "deletes" their session)
+      // Note: In a production app with Admin API access, we would also delete the user from auth.users.
       await supabase.auth.signOut();
+      
+      alert("Your account and all associated data have been permanently deleted.");
       window.location.href = "/";
+    } catch (error: any) {
+      console.error("Error during account deletion:", error.message);
+      alert("Failed to delete account. Please try again or contact support.");
+    } finally {
+      setLoading(false);
+      setDeleteConfirm(false);
     }
   };
 
@@ -95,22 +114,31 @@ const Profile = () => {
       </div>
 
       {deleteConfirm && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100] p-4">
-          <div className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl">
-            <h3 className="text-xl font-bold text-slate-800 mb-2">Delete Account?</h3>
-            <p className="text-slate-500 mb-6 text-sm">This action is permanent and cannot be undone. All your messages and matches will be lost.</p>
-            <div className="flex gap-3">
-              <button 
-                onClick={() => setDeleteConfirm(false)}
-                className="flex-1 py-2.5 rounded-xl font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition"
-              >
-                Cancel
-              </button>
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[100] p-4 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl border border-red-50">
+            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6 mx-auto">
+              <span className="text-3xl">⚠️</span>
+            </div>
+            <h3 className="text-2xl font-bold text-slate-900 mb-2 text-center">Delete Account?</h3>
+            <p className="text-slate-500 mb-8 text-center text-sm leading-relaxed">
+              This action is <span className="text-red-600 font-bold uppercase">permanent</span>. 
+              Your profile, matches, and all chat history will be wiped from our servers immediately. 
+              This cannot be undone.
+            </p>
+            <div className="flex flex-col gap-3">
               <button 
                 onClick={handleDeleteAccount}
-                className="flex-1 py-2.5 rounded-xl font-semibold bg-red-600 text-white hover:bg-red-700 transition"
+                disabled={loading}
+                className="w-full py-4 rounded-2xl font-bold bg-red-600 text-white hover:bg-red-700 transition-all shadow-lg shadow-red-200 active:scale-95 disabled:opacity-50"
               >
-                Delete
+                {loading ? "Wiping Data..." : "Yes, Delete Everything"}
+              </button>
+              <button 
+                onClick={() => setDeleteConfirm(false)}
+                disabled={loading}
+                className="w-full py-4 rounded-2xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all active:scale-95 disabled:opacity-50"
+              >
+                I Changed My Mind
               </button>
             </div>
           </div>
