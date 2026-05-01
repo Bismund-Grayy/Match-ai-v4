@@ -17,7 +17,8 @@ const Feed = () => {
         const { data: profilesData } = await supabase
           .from("profiles")
           .select("*")
-          .neq("id", user.id);
+          .neq("id", user.id)
+          .eq("is_profile_complete", true); // Only show users who finished setup
 
         const { data: friendshipsData } = await supabase
           .from("friendships")

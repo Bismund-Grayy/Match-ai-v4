@@ -37,30 +37,19 @@ const Profile = () => {
 
       setLoading(true);
 
-      // 1. Delete all related data first (Supabase RLS/Constraints might require this order)
-      // Delete friendships
-      await supabase.from('friendships').delete().or(`user_id_1.eq.${user.id},user_id_2.eq.${user.id}`);
-      // Delete messages
-      await supabase.from('messages').delete().or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`);
-      // Delete activities
-      await supabase.from('activities').delete().eq('user_id', user.id);
-      
-      // 2. Delete the profile itself
-      const { error: profileError } = await supabase.from('profiles').delete().eq('id', user.id);
-      if (profileError) throw profileError;
-
-      // 3. Call the special RPC function to delete the AUTH user
+      // Call the special RPC function to delete the AUTH user
+      // This will trigger the 'on_auth_user_deleted' trigger we just made
       const { error: authError } = await supabase.rpc('delete_user_account');
       if (authError) throw authError;
 
-      // 4. Sign out and redirect
+      // Sign out and redirect
       await supabase.auth.signOut();
       
-      alert("Your account and all associated data have been permanently removed from our system.");
+      alert("Your account and all associated data have been permanently removed.");
       window.location.href = "/";
     } catch (error: any) {
       console.error("Error during account deletion:", error.message);
-      alert("Failed to delete account. Please try again or contact support.");
+      alert("Failed to delete account: " + error.message);
     } finally {
       setLoading(false);
       setDeleteConfirm(false);
