@@ -71,50 +71,64 @@ const Feed = () => {
   }
 
   return (
-    <div>
+    <div className="space-y-8">
       {/* Header */}
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-indigo-600">Discover</h2>
-        <p className="text-gray-500">Find people you might connect with</p>
+      <div className="border-b border-slate-100 pb-6">
+        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Discover</h2>
+        <p className="text-slate-500 mt-1 font-medium">Find people who resonate with your vibe</p>
       </div>
 
       {/* Grid */}
       {profiles.length === 0 ? (
-        <p className="text-gray-500">No other users found.</p>
+        <div className="flex flex-col items-center justify-center py-20 bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200">
+          <p className="text-slate-400 font-medium">No new connections found right now.</p>
+          <p className="text-slate-400 text-sm">Check back later for fresh matches!</p>
+        </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {profiles.map((profile) => (
             <div
               key={profile.id}
-              className="bg-white rounded-2xl shadow-sm border hover:shadow-md transition overflow-hidden"
+              className="group bg-white rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-indigo-100/50 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
             >
               {/* Profile header / avatar placeholder */}
-              <div className="h-32 bg-gradient-to-r from-indigo-400 to-purple-400"></div>
+              <div className="h-36 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 relative">
+                <div className="absolute bottom-0 left-6 translate-y-1/2 w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center border-4 border-white overflow-hidden">
+                  <span className="text-2xl font-black text-indigo-600">
+                    {profile.username?.[0].toUpperCase() || "A"}
+                  </span>
+                </div>
+              </div>
 
-              <div className="p-4">
+              <div className="pt-12 p-6">
                 {/* Name */}
-                <h3 className="text-lg font-semibold">
+                <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
                   {profile.username || "Anonymous User"}
                 </h3>
 
                 {/* Tags */}
-                <div className="mt-2 space-y-1 text-sm text-gray-500">
-                  <p>
-                    <span className="font-medium text-gray-700">Gender:</span>{" "}
-                    {profile.gender || "Not specified"}
-                  </p>
-                  <p>
-                    <span className="font-medium text-gray-700">Zodiac:</span>{" "}
-                    {profile.zodiac || "Not specified"}
-                  </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <span className="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-bold rounded-full border border-indigo-100">
+                    {profile.gender || "No Gender"}
+                  </span>
+                  <span className="px-3 py-1 bg-purple-50 text-purple-600 text-xs font-bold rounded-full border border-purple-100">
+                    {profile.zodiac || "No Sign"}
+                  </span>
                 </div>
+
+                {/* Interests Preview */}
+                {profile.interests && (
+                  <div className="mt-4 text-sm text-slate-500 line-clamp-1">
+                    Interested in {Object.keys(profile.interests).slice(0, 3).join(", ")}...
+                  </div>
+                )}
 
                 {/* Action button */}
                 <button
                   onClick={() => handleAddFriend(profile.id)}
-                  className="mt-4 w-full bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded-xl transition"
+                  className="mt-6 w-full bg-slate-900 hover:bg-indigo-600 text-white font-bold py-3 rounded-2xl transition-all duration-300 shadow-lg shadow-slate-200 active:scale-95"
                 >
-                  Add Friend
+                  Send Match Request
                 </button>
               </div>
             </div>

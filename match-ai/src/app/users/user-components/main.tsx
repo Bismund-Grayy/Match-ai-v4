@@ -163,16 +163,21 @@ export default function Main() {
         )}
 
         {/* 📄 Main Content */}
-        <main className="flex-1 p-4 md:p-6 overflow-y-auto pb-20 md:pb-6">
-          {isProfileComplete === null ? (
-            <div className="text-center text-gray-500 py-10">
-              Loading profile...
-            </div>
-          ) : (
-            <div className="bg-white rounded-2xl shadow-sm p-4 md:p-6 min-h-full">
-              {renderContent()}
-            </div>
-          )}
+        <main className="flex-1 p-4 md:p-8 lg:p-10 overflow-y-auto pb-24 md:pb-8 bg-slate-50/50">
+          <div className="max-w-6xl mx-auto h-full">
+            {isProfileComplete === null ? (
+              <div className="flex flex-col items-center justify-center h-64 space-y-4">
+                <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+                <p className="text-slate-500 font-medium animate-pulse">
+                  Loading your MatchAI experience...
+                </p>
+              </div>
+            ) : (
+              <div className="bg-white rounded-[2rem] shadow-xl shadow-slate-200/60 p-6 md:p-10 min-h-full border border-slate-100 transition-all">
+                {renderContent()}
+              </div>
+            )}
+          </div>
         </main>
 
         {/* 📱 Bottom Navigation (Mobile) */}

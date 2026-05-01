@@ -85,18 +85,22 @@ const Profile = () => {
   if (!profile) return <p className="text-center py-10 text-slate-500">Profile not found.</p>;
 
   return (
-    <div className="max-w-4xl mx-auto p-4">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-        <h2 className="text-2xl font-bold text-indigo-600 m-0">Your Profile</h2>
-        <div className="flex gap-2 w-full sm:w-auto">
+    <div className="max-w-4xl mx-auto p-2">
+      {/* 🚀 Top Action Bar */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-10 border-b border-slate-100 pb-8">
+        <div>
+          <h2 className="text-3xl font-black text-slate-900 tracking-tight m-0">Your Profile</h2>
+          <p className="text-slate-500 font-medium mt-1">Manage your identity and preferences</p>
+        </div>
+        <div className="flex gap-3 w-full sm:w-auto">
           <button 
-            className="flex-1 sm:flex-none px-5 py-2.5 bg-indigo-600 text-white border-none rounded-xl cursor-pointer font-semibold transition-all hover:bg-indigo-700 shadow-sm"
+            className="flex-1 sm:flex-none px-6 py-3 bg-indigo-600 text-white rounded-2xl font-bold transition-all hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-200 active:scale-95 shadow-md"
             onClick={() => setShowEdit(true)}
           >
             Update Profile
           </button>
           <button 
-            className="flex-1 sm:flex-none px-5 py-2.5 bg-red-50 text-red-600 border border-red-100 rounded-xl cursor-pointer font-semibold transition-all hover:bg-red-100 shadow-sm"
+            className="flex-1 sm:flex-none px-6 py-3 bg-white text-red-600 border border-red-100 rounded-2xl font-bold transition-all hover:bg-red-50 active:scale-95 shadow-sm"
             onClick={() => setDeleteConfirm(true)}
           >
             Delete Account
@@ -136,59 +140,89 @@ const Profile = () => {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Identity Card */}
-        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
-          <h3 className="text-lg font-semibold text-slate-700 mb-4 border-b border-gray-100 pb-2">Identity</h3>
-          <div className="flex flex-col gap-3">
-            <p className="m-0"><strong>Username:</strong> <span className="text-slate-600">{profile.username}</span></p>
-            <p className="m-0 text-xs text-slate-400"><strong>ID:</strong> {profile.id}</p>
-            {profile.show_gender && (
-              <p className="m-0"><strong>Gender:</strong> <span className="text-slate-600">{profile.gender}</span></p>
-            )}
-            {profile.nationality && (
-              <p className="m-0"><strong>Nationality:</strong> <span className="text-slate-600">{profile.nationality}</span></p>
-            )}
-            {profile.religion && (
-              <p className="m-0"><strong>Religion:</strong> <span className="text-slate-600">{profile.religion}</span></p>
-            )}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* 🆔 Identity Card */}
+        <div className="lg:col-span-1 space-y-8">
+          <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm space-y-6">
+            <div className="flex flex-col items-center text-center space-y-4">
+              <div className="w-24 h-24 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-3xl shadow-xl flex items-center justify-center text-white text-4xl font-black">
+                {profile.username?.[0].toUpperCase()}
+              </div>
+              <div>
+                <h3 className="text-2xl font-black text-slate-900">{profile.username}</h3>
+                <p className="text-slate-400 text-xs font-mono mt-1">ID: {profile.id.slice(0, 8)}...</p>
+              </div>
+            </div>
+            
+            <div className="space-y-4 pt-4 border-t border-slate-50">
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400 font-bold text-xs uppercase tracking-wider">Gender</span>
+                <span className="text-slate-900 font-bold bg-slate-50 px-3 py-1 rounded-lg border border-slate-100">{profile.show_gender ? profile.gender : "Private"}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400 font-bold text-xs uppercase tracking-wider">Nationality</span>
+                <span className="text-slate-900 font-bold bg-slate-50 px-3 py-1 rounded-lg border border-slate-100">{profile.nationality || "—"}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-slate-400 font-bold text-xs uppercase tracking-wider">Religion</span>
+                <span className="text-slate-900 font-bold bg-slate-50 px-3 py-1 rounded-lg border border-slate-100">{profile.religion || "—"}</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Life & Zodiac Card */}
-        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
-          <h3 className="text-lg font-semibold text-slate-700 mb-4 border-b border-gray-100 pb-2">Life Details</h3>
-          <div className="flex flex-col gap-3">
-            {profile.show_birthday && (
-              <p className="m-0"><strong>Birthday:</strong> <span className="text-slate-600">{profile.birthday}</span></p>
-            )}
-            {profile.show_zodiac && (
-              <div className="flex items-center gap-2">
-                <p className="m-0"><strong>Zodiac:</strong> <span className="text-indigo-600 font-semibold">{profile.zodiac}</span></p>
+        {/* 🌟 Details & Interests */}
+        <div className="lg:col-span-2 space-y-8">
+          {/* Life Details */}
+          <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm">
+            <h3 className="text-lg font-black text-slate-900 mb-6 flex items-center gap-2">
+              <span className="w-2 h-6 bg-indigo-600 rounded-full"></span>
+              Life Details
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="p-5 bg-indigo-50/50 rounded-2xl border border-indigo-100/50">
+                <p className="text-indigo-400 font-bold text-xs uppercase tracking-wider mb-1">Birthday</p>
+                <p className="text-indigo-900 font-black text-lg">{profile.show_birthday ? profile.birthday : "Private"}</p>
+              </div>
+              <div className="p-5 bg-purple-50/50 rounded-2xl border border-purple-100/50">
+                <p className="text-purple-400 font-bold text-xs uppercase tracking-wider mb-1">Zodiac Sign</p>
+                <p className="text-purple-900 font-black text-lg">{profile.show_zodiac ? profile.zodiac : "Private"}</p>
+              </div>
+              <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100 sm:col-span-2 flex justify-between items-center">
+                <div>
+                  <p className="text-slate-400 font-bold text-xs uppercase tracking-wider mb-1">Location</p>
+                  <p className="text-slate-900 font-black">{profile.location_preference === 'none' ? 'Hidden from public' : `Visible: ${profile.location_preference}`}</p>
+                </div>
+                <span className="text-2xl">📍</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Interests */}
+          <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm">
+            <h3 className="text-lg font-black text-slate-900 mb-6 flex items-center gap-2">
+              <span className="w-2 h-6 bg-purple-600 rounded-full"></span>
+              Passions & Interests
+            </h3>
+            {profile.interests && Object.values(profile.interests).some(v => v) ? (
+              <div className="flex flex-wrap gap-3">
+                {Object.entries(profile.interests)
+                  .filter(([_, value]) => value === true)
+                  .map(([interest], index) => (
+                    <span 
+                      key={index} 
+                      className="px-5 py-2.5 bg-white border border-slate-100 rounded-2xl font-bold text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-600 transition-all cursor-default"
+                    >
+                      {interest}
+                    </span>
+                  ))}
+              </div>
+            ) : (
+              <div className="text-center py-10 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-100">
+                <p className="text-slate-400 font-medium italic">No interests highlighted yet.</p>
               </div>
             )}
-            <p className="m-0"><strong>Location:</strong> <span className="text-slate-600">{profile.location_preference === 'none' ? 'Hidden' : `Showing ${profile.location_preference}`}</span></p>
-            <p className="m-0"><strong>Last Active:</strong> <span className="text-slate-600 text-sm">{new Date(profile.last_seen_at).toLocaleString()}</span></p>
           </div>
-        </div>
-
-        {/* Interests Card */}
-        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm md:col-span-2">
-          <h3 className="text-lg font-semibold text-slate-700 mb-4 border-b border-gray-100 pb-2">Interests & Passion</h3>
-          {profile.interests && profile.interests.length > 0 ? (
-            <div className="flex flex-wrap gap-4">
-              {profile.interests.map((interest: any, index: number) => (
-                <div key={index} className="bg-indigo-50 px-4 py-3 rounded-xl border border-indigo-100 flex-1 min-w-[140px]">
-                  <span className="font-semibold text-indigo-600 block">{interest.name}</span>
-                  <div className="text-xs text-indigo-400 mt-1">
-                    Level: {'★'.repeat(interest.level)}{'☆'.repeat(5-interest.level)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="text-slate-400 italic">No interests added yet.</p>
-          )}
         </div>
       </div>
     </div>
