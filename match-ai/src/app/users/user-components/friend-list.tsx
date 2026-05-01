@@ -44,20 +44,26 @@ const FriendList = ({ onChat }: { onChat: (friend: any) => void }) => {
   }, []);
 
   const onUnfriend = async (friend: any) => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
 
-    // Delete the friendship regardless of direction
-    const { error } = await supabase
-      .from('friendships')
-      .delete()
-      .or(`and(user_id_1.eq.${user.id},user_id_2.eq.${friend.id}),and(user_id_1.eq.${friend.id},user_id_2.eq.${user.id})`);
+      // Delete the friendship regardless of direction
+      // We use the profile ID to find the relationship
+      const { error } = await supabase
+        .from('friendships')
+        .delete()
+        .or(`and(user_id_1.eq.${user.id},user_id_2.eq.${friend.id}),and(user_id_1.eq.${friend.id},user_id_2.eq.${user.id})`);
 
-    if (!error) {
+      if (error) throw error;
+
+      // Successfully removed from DB, now update local state
       setFriends((prev) => prev.filter((f) => f.id !== friend.id));
       setUnfriendConfirm(null);
-    } else {
+      console.log(`Successfully unfriended ${friend.username}`);
+    } catch (error: any) {
       console.error("Unfriend error:", error.message);
+      alert("Failed to unfriend: " + error.message);
     }
   };
 
