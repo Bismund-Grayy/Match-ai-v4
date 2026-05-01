@@ -90,30 +90,32 @@ const FriendList = ({ onChat }: { onChat: (friend: any) => void }) => {
   );
 
   return (
-    <div className="p-4">
-      <h2 className="text-2xl font-bold text-indigo-600 mb-6">Friend List</h2>
+    <div className="space-y-6">
+      <div className="border-b border-slate-100 pb-4">
+        <h2 className="text-2xl font-bold text-slate-800">Your Friends</h2>
+      </div>
       
       {unfriendConfirm && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100] p-4">
-          <div className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl">
-            <h3 className="text-xl font-bold text-slate-800 mb-2">Unfriend {unfriendConfirm.username}?</h3>
-            <p className="text-slate-500 mb-6 text-sm">You will no longer be able to message them unless you match again.</p>
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100] p-4 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl p-8 max-w-sm w-full shadow-xl">
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Unfriend {unfriendConfirm.username}?</h3>
+            <p className="text-slate-500 mb-6 text-sm leading-relaxed">This will remove your connection and chat history.</p>
             <div className="flex flex-col gap-2">
               <button 
                 onClick={() => onUnfriend(unfriendConfirm)}
-                className="w-full py-2.5 rounded-xl font-semibold bg-red-600 text-white hover:bg-red-700 transition"
+                className="w-full py-3 rounded-xl font-bold bg-red-600 text-white hover:bg-red-700 transition-colors shadow-sm"
               >
                 Unfriend
               </button>
               <button 
                 onClick={() => onBlockUser(unfriendConfirm)}
-                className="w-full py-2.5 rounded-xl font-semibold bg-slate-800 text-white hover:bg-slate-900 transition"
+                className="w-full py-3 rounded-xl font-bold bg-slate-800 text-white hover:bg-slate-900 transition-colors"
               >
                 Block & Report
               </button>
               <button 
                 onClick={() => setUnfriendConfirm(null)}
-                className="w-full py-2.5 rounded-xl font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition"
+                className="w-full py-3 rounded-xl font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
               >
                 Cancel
               </button>
@@ -123,41 +125,44 @@ const FriendList = ({ onChat }: { onChat: (friend: any) => void }) => {
       )}
 
       {friends.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {friends.map((friend) => (
-            <div key={friend.id} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xl">
-                  {friend.username?.[0].toUpperCase()}
+            <div key={friend.id} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all">
+              {/* Top Row: Icon and Username */}
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold shadow-sm">
+                    {friend.username?.[0].toUpperCase()}
+                  </div>
+                  <h3 className="font-bold text-slate-800 truncate max-w-[120px]">{friend.username}</h3>
                 </div>
-                <div>
-                  <h3 className="font-bold text-slate-800">{friend.username || 'Anonymous'}</h3>
-                  <p className="text-xs text-slate-500">{friend.gender} • {friend.zodiac}</p>
-                </div>
-              </div>
-              
-              <div className="flex gap-2">
-                <button 
-                  onClick={() => onChat(friend)}
-                  className="flex-1 py-2 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition shadow-sm"
-                >
-                  Chat
-                </button>
                 <button 
                   onClick={() => setUnfriendConfirm(friend)}
-                  className="px-3 py-2 bg-slate-50 text-slate-400 rounded-xl hover:bg-red-50 hover:text-red-600 transition border border-transparent hover:border-red-100"
-                  title="Unfriend or Block"
+                  className="p-2 text-slate-300 hover:text-red-500 transition-colors"
                 >
                   •••
                 </button>
               </div>
+
+              {/* Middle Row: Gender & Zodiac Tab */}
+              <div className="flex items-center gap-2 mb-4 text-[10px] font-bold text-slate-400 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-100 uppercase tracking-wider">
+                <span>{friend.gender}</span>
+                <span className="text-slate-200">•</span>
+                <span>{friend.zodiac}</span>
+              </div>
+              
+              <button 
+                onClick={() => onChat(friend)}
+                className="w-full py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm hover:bg-indigo-700 transition-all shadow-sm active:scale-95"
+              >
+                Message
+              </button>
             </div>
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200">
-          <p className="text-slate-500 mb-4">No friends yet.</p>
-          <button className="text-indigo-600 font-semibold hover:underline">Go find matches!</button>
+        <div className="text-center py-20 bg-slate-50 rounded-2xl border border-dashed border-slate-200 text-slate-400">
+          <p className="font-medium">No friends yet.</p>
         </div>
       )}
     </div>

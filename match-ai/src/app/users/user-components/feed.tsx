@@ -71,66 +71,57 @@ const Feed = () => {
   }
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="border-b border-slate-100 pb-6">
-        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Discover</h2>
-        <p className="text-slate-500 mt-1 font-medium">Find people who resonate with your vibe</p>
+    <div className="space-y-6">
+      <div className="border-b border-slate-100 pb-4">
+        <h2 className="text-2xl font-bold text-slate-800">Discover</h2>
       </div>
 
-      {/* Grid */}
       {profiles.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 bg-slate-50 rounded-[2rem] border-2 border-dashed border-slate-200">
-          <p className="text-slate-400 font-medium">No new connections found right now.</p>
-          <p className="text-slate-400 text-sm">Check back later for fresh matches!</p>
+        <div className="text-center py-10 bg-slate-50 rounded-xl border border-slate-200 text-slate-400">
+          No new connections found.
         </div>
       ) : (
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {profiles.map((profile) => (
-            <div
-              key={profile.id}
-              className="group bg-white rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-indigo-100/50 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
-            >
-              {/* Profile header / avatar placeholder */}
-              <div className="h-36 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 relative">
-                <div className="absolute bottom-0 left-6 translate-y-1/2 w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center border-4 border-white overflow-hidden">
-                  <span className="text-2xl font-black text-indigo-600">
-                    {profile.username?.[0].toUpperCase() || "A"}
-                  </span>
+            <div key={profile.id} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all">
+              {/* Top Row: Icon and Username */}
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">
+                  {profile.username?.[0].toUpperCase() || "U"}
+                </div>
+                <h3 className="font-bold text-slate-800 truncate">{profile.username || "Anonymous"}</h3>
+              </div>
+
+              {/* Middle Row: Gender, Location, Zodiac */}
+              <div className="flex flex-wrap gap-2 mb-4 text-xs font-semibold text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                <span>{profile.gender || "Gender"}</span>
+                <span className="text-slate-300">•</span>
+                <span>{profile.location_preference || "Location"}</span>
+                <span className="text-slate-300">•</span>
+                <span>{profile.zodiac || "Zodiac"}</span>
+              </div>
+
+              {/* Bottom Section: Interests Box */}
+              <div className="bg-indigo-50/30 border border-indigo-100/50 rounded-xl p-3 mb-4 min-h-[60px]">
+                <p className="text-[10px] uppercase font-bold text-indigo-400 mb-2 tracking-wider">Interests</p>
+                <div className="flex flex-wrap gap-1">
+                  {profile.interests && Object.entries(profile.interests)
+                    .filter(([_, v]) => v)
+                    .slice(0, 4)
+                    .map(([name]) => (
+                      <span key={name} className="px-2 py-0.5 bg-white border border-indigo-100 rounded-md text-[10px] text-indigo-600 font-medium">
+                        {name}
+                      </span>
+                    )) || <span className="text-slate-300 text-[10px]">No interests listed</span>}
                 </div>
               </div>
 
-              <div className="pt-12 p-6">
-                {/* Name */}
-                <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                  {profile.username || "Anonymous User"}
-                </h3>
-
-                {/* Tags */}
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="px-3 py-1 bg-indigo-50 text-indigo-600 text-xs font-bold rounded-full border border-indigo-100">
-                    {profile.gender || "No Gender"}
-                  </span>
-                  <span className="px-3 py-1 bg-purple-50 text-purple-600 text-xs font-bold rounded-full border border-purple-100">
-                    {profile.zodiac || "No Sign"}
-                  </span>
-                </div>
-
-                {/* Interests Preview */}
-                {profile.interests && (
-                  <div className="mt-4 text-sm text-slate-500 line-clamp-1">
-                    Interested in {Object.keys(profile.interests).slice(0, 3).join(", ")}...
-                  </div>
-                )}
-
-                {/* Action button */}
-                <button
-                  onClick={() => handleAddFriend(profile.id)}
-                  className="mt-6 w-full bg-slate-900 hover:bg-indigo-600 text-white font-bold py-3 rounded-2xl transition-all duration-300 shadow-lg shadow-slate-200 active:scale-95"
-                >
-                  Send Match Request
-                </button>
-              </div>
+              <button
+                onClick={() => handleAddFriend(profile.id)}
+                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition-colors text-sm shadow-sm"
+              >
+                Match Request
+              </button>
             </div>
           ))}
         </div>
